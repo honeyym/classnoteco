@@ -16,6 +16,7 @@ import PostDetail from "./pages/PostDetail";
 import AccountSettings from "./pages/AccountSettings";
 import NotFound from "./pages/NotFound";
 import { MfaGate } from "./components/MfaGate";
+import AuthCallback from "./pages/AuthCallback";
 
 const queryClient = new QueryClient();
 
@@ -72,6 +73,7 @@ const App = () => (
                 <Route path="/signup" element={<PublicRoute><Signup /></PublicRoute>} />
                 <Route path="/forgot-password" element={<PublicRoute><ForgotPassword /></PublicRoute>} />
                 <Route path="/reset-password" element={<ResetPassword />} />
+                <Route path="/auth/callback" element={<AuthCallback />} />
                 <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
                 <Route path="/settings" element={<ProtectedRoute><AccountSettings /></ProtectedRoute>} />
                 <Route path="/course/:courseId" element={<ProtectedRoute><Course /></ProtectedRoute>} />
