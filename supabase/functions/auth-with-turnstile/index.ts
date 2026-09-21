@@ -1,6 +1,7 @@
 // Verify Cloudflare Turnstile token and proxy auth to Supabase
 // Protects login, signup, and password reset from bots
-import "../deno.ts";
+// deno-lint-ignore-file no-explicit-any
+declare const Deno: { env: { get(key: string): string | undefined }; serve: (h: (req: Request) => Response | Promise<Response>) => void };
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -41,8 +42,22 @@ async function signIn(email: string, password: string) {
   return res.json();
 }
 
-async function signUp(email: string, password: string, name: string) {
-  const res = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
+const ALLOWED_EMAIL_DOMAINS = [
+  "d.umn.edu",
+  "umn.edu",
+  "stthomas.edu",
+  "go.minnstate.edu",
+];
+
+function isAllowedSchoolEmail(email: string): boolean {
+  const domain = email.split("@")[1]?.toLowerCase().trim();
+  return !!domain && ALLOWED_EMAIL_DOMAINS.includes(domain);
+}
+
+async function signUp(email: string, password: string, name: string, redirectTo?: string) {
+  const url = new URL(`${SUPABASE_URL}/auth/v1/signup`);
+  if (redirectTo) url.searchParams.set("redirect_to", redirectTo);
+  const res = await fetch(url.toString(), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -131,7 +146,16 @@ Deno.serve(async (req) => {
           { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
-      const data = await signUp(email, password, name);
+      if (!isAllowedSchoolEmail(email)) {
+        return new Response(
+          JSON.stringify({
+            error:
+              "Use a school email from d.umn.edu, umn.edu, stthomas.edu, or go.minnstate.edu",
+          }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      const data = await signUp(email, password, name, redirectTo);
       if (data.error) {
         return new Response(
           JSON.stringify({ error: data.error_description || data.msg || "Sign up failed" }),

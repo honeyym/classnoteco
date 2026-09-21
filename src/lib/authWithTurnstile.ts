@@ -38,7 +38,14 @@ export async function signUpWithTurnstile(
   token: string
 ): Promise<void> {
   const { data, error } = await supabase.functions.invoke("auth-with-turnstile", {
-    body: { action: "signup", token, email, password, name },
+    body: {
+      action: "signup",
+      token,
+      email,
+      password,
+      name,
+      redirectTo: `${window.location.origin}/auth/callback`,
+    },
   });
 
   if (error) throw error;
