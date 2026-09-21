@@ -1,6 +1,7 @@
 // Verify Cloudflare Turnstile token and proxy auth to Supabase
 // Protects login, signup, and password reset from bots
-import "../deno.ts";
+// deno-lint-ignore-file no-explicit-any
+declare const Deno: { env: { get(key: string): string | undefined }; serve: (h: (req: Request) => Response | Promise<Response>) => void };
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
