@@ -44,6 +44,18 @@ export default {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
+        status: {
+          replies: "hsl(var(--status-replies))",
+          answered: "hsl(var(--status-answered))",
+          resource: "hsl(var(--status-resource))",
+        },
+        avatar: {
+          blue: "hsl(var(--avatar-blue))",
+          lavender: "hsl(var(--avatar-lavender))",
+          peach: "hsl(var(--avatar-peach))",
+          mint: "hsl(var(--avatar-mint))",
+          rose: "hsl(var(--avatar-rose))",
+        },
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",

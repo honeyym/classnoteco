@@ -160,6 +160,7 @@ export type Database = {
       posts: {
         Row: {
           author_name: string
+          best_answer_id: string | null
           content: string
           course_id: string
           created_at: string
@@ -175,6 +176,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           author_name: string
+          best_answer_id?: string | null
           content: string
           course_id: string
           created_at?: string
@@ -189,6 +191,7 @@ export type Database = {
         }
         Update: {
           author_name?: string
+          best_answer_id?: string | null
           content?: string
           course_id?: string
           created_at?: string
@@ -201,7 +204,15 @@ export type Database = {
           link?: string | null
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "posts_best_answer_id_fkey"
+            columns: ["best_answer_id"]
+            isOneToOne: false
+            referencedRelation: "post_replies"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {

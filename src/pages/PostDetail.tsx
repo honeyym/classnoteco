@@ -3,7 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { getCourse } from '@/data/mockData';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePostDetail } from '@/hooks/usePosts';
-import { ArrowLeft, LogOut, ThumbsUp, Heart, Send, Pencil, Check, X } from 'lucide-react';
+import { ArrowLeft, LogOut, ThumbsUp, Heart, Send, Pencil, Check, X, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -18,7 +18,7 @@ export default function PostDetail() {
   const { user, logout } = useAuth();
   const { toast } = useToast();
   
-  const { post, replies, isLoading, addReply, editReply } = usePostDetail(postId || '');
+  const { post, replies, isLoading, addReply, editReply, markBestAnswer } = usePostDetail(postId || '');
   const [replyContent, setReplyContent] = useState('');
   const [isAnonymous, setIsAnonymous] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -70,6 +70,17 @@ export default function PostDetail() {
       toast({ title: "Reply updated!" });
       setEditingReplyId(null);
       setEditContent('');
+    }
+    setIsSubmitting(false);
+  };
+
+  const handleMarkBestAnswer = async (replyId: string) => {
+    setIsSubmitting(true);
+    const { error } = await markBestAnswer(replyId);
+    if (error) {
+      toast({ title: "Unable to choose best answer", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Best answer selected", description: "This post is now marked as answered." });
     }
     setIsSubmitting(false);
   };
@@ -165,20 +176,39 @@ export default function PostDetail() {
                             {reply.is_anonymous ? '🎭' : reply.author_name.charAt(0).toUpperCase()}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 mb-1.5">
+                            <div className="flex flex-wrap items-center gap-2 mb-1.5">
                               <span className="font-semibold text-sm text-foreground">
                                 {reply.is_anonymous ? 'Anonymous' : reply.author_name}
                               </span>
                               <span className="text-xs text-muted-foreground">{replyTime}</span>
-                              {user?.id === reply.user_id && editingReplyId !== reply.id && (
-                                <button
-                                  onClick={() => { setEditingReplyId(reply.id); setEditContent(reply.content); }}
-                                  className="ml-auto p-1 rounded hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
-                                  aria-label="Edit reply"
-                                >
-                                  <Pencil className="w-3.5 h-3.5" />
-                                </button>
+                              {post.best_answer_id === reply.id && (
+                                <span className="inline-flex items-center gap-1 rounded-md bg-status-answered/10 px-2 py-1 text-xs font-medium text-status-answered">
+                                  <CheckCircle2 className="h-3.5 w-3.5" /> Best answer
+                                </span>
                               )}
+                              <div className="ml-auto flex items-center gap-1">
+                                {user?.id === post.user_id && post.best_answer_id !== reply.id && (
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    disabled={isSubmitting}
+                                    onClick={() => void handleMarkBestAnswer(reply.id)}
+                                    className="h-7 px-2 text-xs shadow-none"
+                                  >
+                                    <CheckCircle2 className="mr-1 h-3.5 w-3.5" /> Mark as best answer
+                                  </Button>
+                                )}
+                                {user?.id === reply.user_id && editingReplyId !== reply.id && (
+                                  <button
+                                    onClick={() => { setEditingReplyId(reply.id); setEditContent(reply.content); }}
+                                    className="p-1 rounded hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
+                                    aria-label="Edit reply"
+                                  >
+                                    <Pencil className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                              </div>
                             </div>
                             {editingReplyId === reply.id ? (
                               <div className="space-y-2">

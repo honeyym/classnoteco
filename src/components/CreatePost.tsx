@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
-import { Checkbox } from '@/components/ui/checkbox';
+import { Switch } from '@/components/ui/switch';
 import { Send, Link as LinkIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { createPostSchemaSafe } from '@/schemas/post';
@@ -82,20 +82,20 @@ export default function CreatePost({ courseId, onPost }: CreatePostProps) {
         </div>
         
         <div className="flex items-center justify-between gap-4 pt-2">
-          <label className="flex items-center gap-2.5 cursor-pointer select-none">
-            <Checkbox
+          <label htmlFor="anonymous-post" className="flex items-center gap-2.5 cursor-pointer select-none">
+            <Switch
+              id="anonymous-post"
               checked={isAnonymous}
-              onCheckedChange={(checked) => setIsAnonymous(checked as boolean)}
-              className="border-muted-foreground/40 data-[state=checked]:bg-primary data-[state=checked]:border-primary rounded"
+              onCheckedChange={setIsAnonymous}
             />
-            <span className="text-sm text-muted-foreground font-medium">Post anonymously 🎭</span>
+            <span className="text-sm text-muted-foreground font-medium">Post anonymously</span>
           </label>
           
           <Button 
             type="submit" 
             disabled={isSubmitting || !content.trim()}
             size="lg"
-            className="gradient-primary hover:opacity-90 transition-all duration-200 shadow-md hover:shadow-lg px-6 font-semibold rounded-xl"
+            className="bg-primary px-6 font-semibold text-primary-foreground shadow-none transition-colors hover:bg-primary/90 rounded-xl"
           >
             <Send className="w-4 h-4 mr-2" />
             Post

@@ -14,6 +14,7 @@ export interface DbPost {
   dislikes: number;
   hearts: number;
   is_default_saved: boolean;
+  best_answer_id: string | null;
   created_at: string;
 }
 
@@ -157,6 +158,14 @@ export function usePostDetail(postId: string) {
       }, (payload) => {
         setReplies((prev) => prev.filter((r) => r.id !== payload.old.id));
       })
+      .on('postgres_changes', {
+        event: 'UPDATE',
+        schema: 'public',
+        table: 'posts',
+        filter: `id=eq.${postId}`,
+      }, (payload) => {
+        setPost(payload.new as DbPost);
+      })
       .subscribe();
 
     return () => { supabase.removeChannel(channel); };
@@ -193,5 +202,23 @@ export function usePostDetail(postId: string) {
     return { error };
   };
 
-  return { post, replies, isLoading, addReply, editReply };
+  const markBestAnswer = async (replyId: string) => {
+    if (!user || !post || post.user_id !== user.id) {
+      return { error: new Error('Only the student who asked the question can choose a best answer') };
+    }
+
+    const { error } = await supabase
+      .from('posts')
+      .update({ best_answer_id: replyId })
+      .eq('id', postId)
+      .eq('user_id', user.id);
+
+    if (!error) {
+      setPost((current) => current ? { ...current, best_answer_id: replyId } : current);
+    }
+    if (error && import.meta.env.DEV) console.error('Error marking best answer:', error);
+    return { error };
+  };
+
+  return { post, replies, isLoading, addReply, editReply, markBestAnswer };
 }

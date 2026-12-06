@@ -60,6 +60,21 @@ describe("CreatePost", () => {
     });
   });
 
+  it("submits with the anonymous toggle enabled", async () => {
+    mockOnPost.mockResolvedValue({ error: null });
+    render(<CreatePost courseId="acct311" onPost={mockOnPost} />);
+
+    fireEvent.change(screen.getByPlaceholderText(/What's on your mind/), {
+      target: { value: "Anonymous question" },
+    });
+    fireEvent.click(screen.getByRole("switch", { name: /Post anonymously/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Post/i }));
+
+    await waitFor(() => {
+      expect(mockOnPost).toHaveBeenCalledWith("Anonymous question", true, undefined);
+    });
+  });
+
   it("shows toast when link is invalid", () => {
     render(<CreatePost courseId="acct311" onPost={mockOnPost} />);
 

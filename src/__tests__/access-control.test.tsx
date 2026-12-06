@@ -122,7 +122,7 @@ describe("Access control", () => {
 
       await waitFor(
         () => {
-          expect(screen.getByRole("heading", { name: /hi,/i })).toBeInTheDocument();
+          expect(screen.getByRole("navigation", { name: "Main navigation" })).toBeInTheDocument();
         },
         { timeout: 3000 }
       );
@@ -154,7 +154,7 @@ describe("Access control", () => {
 
       await waitFor(
         () => {
-          expect(screen.getByRole("heading", { name: /hi,/i })).toBeInTheDocument();
+          expect(screen.getByRole("navigation", { name: "Main navigation" })).toBeInTheDocument();
         },
         { timeout: 3000 }
       );

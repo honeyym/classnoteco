@@ -12,3 +12,7 @@
 - [x] Build an aggregated Feed from current course discussions
 - [x] Verify school-only verified sign-up, profile permissions, and mobile flow
 - [x] Fix and verify the forgot-password recovery-code path for an existing student account
+- [x] Rebuild Home to match the supplied compact course-feed screenshot
+- [x] Add course filters, a join-by-code box, and a Home post composer
+- [x] Add asker-only best answers and Home status tags
+- [x] Test the Home interactions and verify the mobile/desktop result

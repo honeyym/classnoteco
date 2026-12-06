@@ -41,7 +41,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <div className="pb-20">{children}</div>
+      <div className="pb-24">{children}</div>
       <BottomTabBar />
     </>
   );

@@ -26,7 +26,7 @@ export default function BottomTabBar() {
       aria-label="Main navigation"
       className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="mx-auto grid h-16 max-w-md grid-cols-3 px-4">
+      <div className="mx-auto grid h-20 max-w-xl grid-cols-3 gap-3 px-4 py-2">
         {tabs.map(({ label, to, icon: Icon }) => {
           const active = isActive(pathname, to);
           return (
@@ -35,8 +35,10 @@ export default function BottomTabBar() {
               to={to}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl text-xs font-medium transition-colors",
-                active ? "text-primary" : "text-muted-foreground hover:text-primary"
+                "flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border text-xs font-medium transition-colors",
+                active
+                  ? "border-primary/40 bg-primary/10 text-primary"
+                  : "border-border bg-background text-foreground hover:border-primary/30 hover:text-primary"
               )}
             >
               <Icon className={cn("h-5 w-5", active && "stroke-[2.5]")} aria-hidden="true" />

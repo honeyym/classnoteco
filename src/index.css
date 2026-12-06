@@ -33,6 +33,15 @@
     --warning: 42 100% 50%;
     --warning-foreground: 35 100% 15%;
 
+    --status-replies: 145 65% 30%;
+    --status-answered: 207 100% 23%;
+    --status-resource: 28 85% 38%;
+    --avatar-blue: 214 100% 93%;
+    --avatar-lavender: 255 70% 94%;
+    --avatar-peach: 28 100% 92%;
+    --avatar-mint: 155 55% 91%;
+    --avatar-rose: 350 75% 94%;
+
     --destructive: 0 80% 58%;
     --destructive-foreground: 0 0% 100%;
 
@@ -98,6 +107,15 @@
 
     --warning: 42 100% 50%;
     --warning-foreground: 35 100% 15%;
+
+    --status-replies: 145 65% 30%;
+    --status-answered: 207 100% 23%;
+    --status-resource: 28 85% 38%;
+    --avatar-blue: 214 100% 93%;
+    --avatar-lavender: 255 70% 94%;
+    --avatar-peach: 28 100% 92%;
+    --avatar-mint: 155 55% 91%;
+    --avatar-rose: 350 75% 94%;
 
     --destructive: 0 80% 58%;
     --destructive-foreground: 0 0% 100%;

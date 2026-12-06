@@ -16,6 +16,7 @@ const mockPost: DbPost = {
   dislikes: 0,
   hearts: 2,
   is_default_saved: false,
+  best_answer_id: null,
   created_at: new Date().toISOString(),
 };
 
