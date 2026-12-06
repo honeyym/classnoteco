@@ -93,6 +93,15 @@ describe("Access control", () => {
       });
     });
 
+    it("redirects unauthenticated users from /profile to /login", async () => {
+      initialEntries = ["/profile"];
+      render(<App />);
+
+      await waitFor(() => {
+        expect(screen.getByRole("heading", { name: /Welcome back/i })).toBeInTheDocument();
+      });
+    });
+
     it("allows authenticated users to access /dashboard", async () => {
       mockGetSession.mockResolvedValue({
         data: {
@@ -113,10 +122,14 @@ describe("Access control", () => {
 
       await waitFor(
         () => {
-          expect(screen.getByRole("heading", { name: /your courses/i })).toBeInTheDocument();
+          expect(screen.getByRole("heading", { name: /hi,/i })).toBeInTheDocument();
         },
         { timeout: 3000 }
       );
+      expect(screen.getByRole("navigation", { name: "Main navigation" })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+      expect(screen.getByRole("link", { name: "Feed" })).toHaveAttribute("href", "/feed");
+      expect(screen.getByRole("link", { name: "Profile" })).toHaveAttribute("href", "/profile");
     });
   });
 
@@ -141,7 +154,7 @@ describe("Access control", () => {
 
       await waitFor(
         () => {
-          expect(screen.getByRole("heading", { name: /your courses/i })).toBeInTheDocument();
+          expect(screen.getByRole("heading", { name: /hi,/i })).toBeInTheDocument();
         },
         { timeout: 3000 }
       );

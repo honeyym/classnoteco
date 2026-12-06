@@ -203,6 +203,40 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          avatar_path: string | null
+          created_at: string
+          id: string
+          linkedin_url: string | null
+          major: string
+          name: string
+          updated_at: string
+          year: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_path?: string | null
+          created_at?: string
+          id: string
+          linkedin_url?: string | null
+          major?: string
+          name?: string
+          updated_at?: string
+          year?: string
+        }
+        Update: {
+          avatar_path?: string | null
+          created_at?: string
+          id?: string
+          linkedin_url?: string | null
+          major?: string
+          name?: string
+          updated_at?: string
+          year?: string
+        }
+        Relationships: []
+      }
       saved_posts: {
         Row: {
           created_at: string

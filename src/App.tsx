@@ -17,6 +17,9 @@ import AccountSettings from "./pages/AccountSettings";
 import NotFound from "./pages/NotFound";
 import { MfaGate } from "./components/MfaGate";
 import AuthCallback from "./pages/AuthCallback";
+import Feed from "./pages/Feed";
+import Profile from "./pages/Profile";
+import BottomTabBar from "./components/BottomTabBar";
 
 const queryClient = new QueryClient();
 
@@ -36,7 +39,12 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
     return <Navigate to="/login" replace />;
   }
 
-  return <>{children}</>;
+  return (
+    <>
+      <div className="pb-20">{children}</div>
+      <BottomTabBar />
+    </>
+  );
 }
 
 // Public route - redirects to dashboard if logged in
@@ -59,7 +67,7 @@ function PublicRoute({ children }: { children: React.ReactNode }) {
 }
 
 const App = () => (
-  <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+  <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false}>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
@@ -75,6 +83,8 @@ const App = () => (
                 <Route path="/reset-password" element={<ResetPassword />} />
                 <Route path="/auth/callback" element={<AuthCallback />} />
                 <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+                <Route path="/feed" element={<ProtectedRoute><Feed /></ProtectedRoute>} />
+                <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
                 <Route path="/settings" element={<ProtectedRoute><AccountSettings /></ProtectedRoute>} />
                 <Route path="/course/:courseId" element={<ProtectedRoute><Course /></ProtectedRoute>} />
                 <Route path="/course/:courseId/post/:postId" element={<ProtectedRoute><PostDetail /></ProtectedRoute>} />

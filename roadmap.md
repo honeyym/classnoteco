@@ -7,3 +7,7 @@
 - [x] Populate all four courses with starter discussions, chats, saved content, and resources
 - [x] Merge Notes uploads into Resources and remove the separate Notes tab
 - [x] Rename ACCT 314 to Tax Accounting
+- [ ] Add secure student profiles with name, major, year, LinkedIn, and photo
+- [ ] Add mobile-first Home, Feed, Profile bottom navigation
+- [ ] Build an aggregated Feed from current course discussions
+- [ ] Verify school-only verified sign-up, profile permissions, and mobile flow

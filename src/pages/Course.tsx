@@ -135,7 +135,7 @@ export default function Course() {
       {/* Course Header */}
       <div className="border-b border-border/50 bg-card/50 backdrop-blur-sm">
         <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-10">
-          <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-primary-foreground bg-gradient-to-r ${course.color} mb-4 shadow-sm`}>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-primary-foreground bg-primary mb-4">
             <span className="w-2 h-2 rounded-full bg-primary-foreground/30 animate-pulse" />
             {course.semester}
           </div>
