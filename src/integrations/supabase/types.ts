@@ -118,6 +118,46 @@ export type Database = {
         }
         Relationships: []
       }
+      feed_items: {
+        Row: {
+          created_at: string
+          deadline_or_date: string | null
+          description: string
+          id: string
+          is_sample: boolean
+          link: string
+          major: string
+          posted_by: string | null
+          title: string
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          deadline_or_date?: string | null
+          description?: string
+          id?: string
+          is_sample?: boolean
+          link: string
+          major?: string
+          posted_by?: string | null
+          title: string
+          type: string
+        }
+        Update: {
+          created_at?: string
+          deadline_or_date?: string | null
+          description?: string
+          id?: string
+          is_sample?: boolean
+          link?: string
+          major?: string
+          posted_by?: string | null
+          title?: string
+          type?: string
+        }
+        Relationships: []
+      }
       post_replies: {
         Row: {
           author_name: string
@@ -251,6 +291,36 @@ export type Database = {
         }
         Relationships: []
       }
+      saved_feed_items: {
+        Row: {
+          created_at: string
+          feed_item_id: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          feed_item_id: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          feed_item_id?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_feed_items_feed_item_id_fkey"
+            columns: ["feed_item_id"]
+            isOneToOne: false
+            referencedRelation: "feed_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       saved_posts: {
         Row: {
           created_at: string
@@ -348,11 +418,37 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       is_enrolled: {
         Args: { _course_id: string; _user_id: string }
         Returns: boolean
@@ -363,7 +459,7 @@ export type Database = {
       }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -490,6 +586,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const

@@ -18,6 +18,7 @@ import NotFound from "./pages/NotFound";
 import { MfaGate } from "./components/MfaGate";
 import AuthCallback from "./pages/AuthCallback";
 import Feed from "./pages/Feed";
+import AdminFeed from "./pages/AdminFeed";
 import Profile from "./pages/Profile";
 import BottomTabBar from "./components/BottomTabBar";
 
@@ -84,6 +85,7 @@ const App = () => (
                 <Route path="/auth/callback" element={<AuthCallback />} />
                 <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
                 <Route path="/feed" element={<ProtectedRoute><Feed /></ProtectedRoute>} />
+                <Route path="/admin/feed" element={<ProtectedRoute><AdminFeed /></ProtectedRoute>} />
                 <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
                 <Route path="/settings" element={<ProtectedRoute><AccountSettings /></ProtectedRoute>} />
                 <Route path="/course/:courseId" element={<ProtectedRoute><Course /></ProtectedRoute>} />

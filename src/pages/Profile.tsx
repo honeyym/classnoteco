@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BadgeCheck, Camera, ExternalLink, Loader2, LogOut, UserRound } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import SavedFeed from "@/components/SavedFeed";
 import AppHeader from "@/components/AppHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -24,6 +25,8 @@ const emptyForm: ProfileForm = { name: "", major: "", minor: "", year: "Freshman
 
 export default function Profile() {
   const { user, logout } = useAuth();
+  const [params, setParams] = useSearchParams();
+  const showSaved = params.get("tab") === "saved";
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [form, setForm] = useState<ProfileForm>(emptyForm);
@@ -176,7 +179,11 @@ export default function Profile() {
           <p className="mt-1 text-sm text-muted-foreground">Your details are visible to other verified students.</p>
         </div>
 
-        {isLoading ? (
+        <div className="mb-5 flex gap-2" aria-label="Profile sections">
+          {[["details", "Details"], ["saved", "Saved"]].map(([tab, label]) => <button key={tab} type="button" aria-pressed={showSaved === (tab === "saved")} onClick={() => setParams(previous => { const next = new URLSearchParams(previous); if (tab === "saved") next.set("tab", "saved"); else next.delete("tab"); return next; })} className={`min-h-10 rounded-full border px-4 text-sm font-medium ${showSaved === (tab === "saved") ? "border-primary bg-primary/5 text-primary" : "border-border"}`}>{label}</button>)}
+        </div>
+
+        {showSaved ? <SavedFeed /> : isLoading ? (
           <div className="py-16 text-center text-sm text-muted-foreground">Loading your profile…</div>
         ) : (
           <form onSubmit={saveProfile} className="space-y-5">

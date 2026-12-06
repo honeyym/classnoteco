@@ -29,6 +29,13 @@
       "when": 1796551208012,
       "tag": "0003_add_optional_profile_minor",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796551499056,
+      "tag": "0004_major_feed_and_admin_roles",
+      "breakpoints": true
     }
   ]
 }
