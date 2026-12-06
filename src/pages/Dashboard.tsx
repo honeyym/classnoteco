@@ -234,7 +234,7 @@ export default function Dashboard() {
           </header>
 
           <div className="border-b border-border px-4 py-4">
-            <div className="flex gap-2 overflow-x-auto pb-1" aria-label="Filter Home posts by course">
+            <div className="flex gap-2 overflow-x-auto pb-1" aria-label="Your courses">
               <button
                 type="button"
                 aria-pressed={selectedCourse === "all"}
@@ -247,18 +247,17 @@ export default function Dashboard() {
                 All courses
               </button>
               {joinedCourses.map((course) => (
-                <button
+                <Link
                   key={course.id}
-                  type="button"
-                  aria-pressed={selectedCourse === course.id}
-                  onClick={() => setSelectedCourse(course.id)}
+                  to={`/course/${course.id}`}
+                  aria-label={`Open ${course.code}`}
                   className={cn(
                     "shrink-0 rounded-xl border bg-background px-4 py-2.5 text-sm font-medium focus-ring",
                     selectedCourse === course.id ? "border-foreground" : "border-border",
                   )}
                 >
                   {course.code}
-                </button>
+                </Link>
               ))}
               <button
                 type="button"

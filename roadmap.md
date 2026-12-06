@@ -16,3 +16,6 @@
 - [x] Add course filters, a join-by-code box, and a Home post composer
 - [x] Add asker-only best answers and Home status tags
 - [x] Test the Home interactions and verify the mobile/desktop result
+
+- [x] Add an optional minor to student profiles and verify saving/loading (tests and mocked mobile preview)
+- [x] Open the original course page from Home course chips while preserving Home styling

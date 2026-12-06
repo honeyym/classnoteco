@@ -221,6 +221,7 @@ export type Database = {
           id: string
           linkedin_url: string | null
           major: string
+          minor: string | null
           name: string
           updated_at: string
           year: string
@@ -232,6 +233,7 @@ export type Database = {
           id: string
           linkedin_url?: string | null
           major?: string
+          minor?: string | null
           name?: string
           updated_at?: string
           year?: string
@@ -242,6 +244,7 @@ export type Database = {
           id?: string
           linkedin_url?: string | null
           major?: string
+          minor?: string | null
           name?: string
           updated_at?: string
           year?: string

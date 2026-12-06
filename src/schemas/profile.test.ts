@@ -21,6 +21,20 @@ describe("student profile rules", () => {
     expect(profileSchema.parse(validProfile).linkedin_url).toBeNull();
   });
 
+  it("allows the minor to be omitted or blank", () => {
+    expect(profileSchema.parse(validProfile).minor).toBeNull();
+    expect(profileSchema.parse({ ...validProfile, minor: "  " }).minor).toBeNull();
+  });
+
+  it("trims a supplied minor", () => {
+    expect(profileSchema.parse({ ...validProfile, minor: " Economics " }).minor).toBe("Economics");
+  });
+
+  it("limits the minor to 100 characters", () => {
+    expect(profileSchema.safeParse({ ...validProfile, minor: "a".repeat(100) }).success).toBe(true);
+    expect(profileSchema.safeParse({ ...validProfile, minor: "a".repeat(101) }).success).toBe(false);
+  });
+
   it("rejects a non-LinkedIn URL", () => {
     expect(
       profileSchema.safeParse({ ...validProfile, linkedin_url: "https://example.com/in/student" }).success

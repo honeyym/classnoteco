@@ -40,6 +40,7 @@ describe("Profile", () => {
       data: {
         name: "Test Student",
         major: "Accounting",
+        minor: "Economics",
         year: "Junior",
         linkedin_url: "",
         avatar_path: null,
@@ -57,6 +58,9 @@ describe("Profile", () => {
     const major = await screen.findByLabelText("Major");
     await waitFor(() => expect(major).toHaveValue("Accounting"));
     fireEvent.change(major, { target: { value: "Finance" } });
+    const minor = screen.getByLabelText(/Minor/);
+    expect(minor).toHaveValue("Economics");
+    fireEvent.change(minor, { target: { value: "Mathematics" } });
     fireEvent.change(screen.getByLabelText(/LinkedIn URL/), {
       target: { value: "https://www.linkedin.com/in/test-student" },
     });
@@ -67,10 +71,22 @@ describe("Profile", () => {
       id: "student-123",
       name: "Test Student",
       major: "Finance",
+      minor: "Mathematics",
       year: "Junior",
       linkedin_url: "https://www.linkedin.com/in/test-student",
       avatar_path: null,
     });
+  });
+
+  it("allows the student to clear their minor", async () => {
+    render(<MemoryRouter><Profile /></MemoryRouter>);
+
+    const minor = await screen.findByLabelText(/Minor/);
+    await waitFor(() => expect(minor).toHaveValue("Economics"));
+    fireEvent.change(minor, { target: { value: "" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save profile" }));
+
+    await waitFor(() => expect(mockUpsert).toHaveBeenCalledWith(expect.objectContaining({ minor: null })));
   });
 
   it("does not submit a non-LinkedIn profile URL", async () => {

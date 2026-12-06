@@ -15,11 +15,12 @@ import { PROFILE_YEARS, profileSchema, validateProfilePhoto } from "@/schemas/pr
 type ProfileForm = {
   name: string;
   major: string;
+  minor: string;
   year: (typeof PROFILE_YEARS)[number];
   linkedin_url: string;
 };
 
-const emptyForm: ProfileForm = { name: "", major: "", year: "Freshman", linkedin_url: "" };
+const emptyForm: ProfileForm = { name: "", major: "", minor: "", year: "Freshman", linkedin_url: "" };
 
 export default function Profile() {
   const { user, logout } = useAuth();
@@ -41,7 +42,7 @@ export default function Profile() {
       setIsLoading(true);
       const { data, error } = await supabase
         .from("profiles")
-        .select("name, major, year, linkedin_url, avatar_path")
+        .select("name, major, minor, year, linkedin_url, avatar_path")
         .eq("id", user.id)
         .maybeSingle();
 
@@ -52,6 +53,7 @@ export default function Profile() {
         setForm({
           name: data.name,
           major: data.major,
+          minor: data.minor || "",
           year: data.year as ProfileForm["year"],
           linkedin_url: data.linkedin_url || "",
         });
@@ -126,6 +128,7 @@ export default function Profile() {
           id: user.id,
           name: parsed.data.name,
           major: parsed.data.major,
+          minor: parsed.data.minor,
           year: parsed.data.year,
           linkedin_url: parsed.data.linkedin_url,
           avatar_path: nextAvatarPath,
@@ -254,6 +257,18 @@ export default function Profile() {
                     value={form.major}
                     onChange={(event) => setForm({ ...form, major: event.target.value })}
                     placeholder="e.g. Accounting"
+                    maxLength={100}
+                    className="h-11 rounded-xl"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="profile-minor">Minor <span className="font-normal text-muted-foreground">(optional)</span></Label>
+                  <Input
+                    id="profile-minor"
+                    value={form.minor}
+                    onChange={(event) => setForm({ ...form, minor: event.target.value })}
+                    placeholder="e.g. Economics"
                     maxLength={100}
                     className="h-11 rounded-xl"
                   />

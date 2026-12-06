@@ -17,6 +17,7 @@ function isLinkedInUrl(value: string) {
 export const profileSchema = z.object({
   name: z.string().trim().min(1, "Enter your name").max(100, "Name must be 100 characters or fewer"),
   major: z.string().trim().min(1, "Enter your major").max(100, "Major must be 100 characters or fewer"),
+  minor: z.string().trim().max(100, "Minor must be 100 characters or fewer").optional().transform((value) => value || null),
   year: z.enum(PROFILE_YEARS, { message: "Choose Freshman, Sophomore, Junior, or Senior" }),
   linkedin_url: z
     .string()
