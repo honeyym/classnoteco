@@ -10,7 +10,9 @@ import * as Sentry from "@sentry/react";
 const dsn = import.meta.env.VITE_SENTRY_DSN;
 const environment = import.meta.env.VITE_SENTRY_ENVIRONMENT ?? import.meta.env.MODE;
 
-if (dsn) {
+const hasValidDsn = typeof dsn === "string" && /^https?:\/\/[^/@]+@[^/]+\/\d+/.test(dsn);
+
+if (hasValidDsn) {
   Sentry.init({
     dsn,
     environment,

@@ -20,22 +20,42 @@ export default function ResetPassword() {
   const { toast } = useToast();
 
   useEffect(() => {
-    // Check if this is a valid recovery link
-    const hash = window.location.hash;
-    if (hash && hash.includes('type=recovery')) {
-      setIsValidLink(true);
-    }
+    let cancelled = false;
 
-    // Also listen for auth events for the recovery flow
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-      if (event === 'PASSWORD_RECOVERY') {
+      if (event === 'PASSWORD_RECOVERY' && !cancelled) {
         setIsValidLink(true);
+        setChecking(false);
       }
     });
 
-    setChecking(false);
+    const prepareRecovery = async () => {
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      const search = new URLSearchParams(window.location.search);
+      const code = search.get('code');
 
-    return () => subscription.unsubscribe();
+      if (code) {
+        const { error } = await supabase.auth.exchangeCodeForSession(code);
+        if (cancelled) return;
+        if (!error) {
+          setIsValidLink(true);
+          window.history.replaceState(null, '', window.location.pathname);
+        }
+        setChecking(false);
+        return;
+      }
+
+      if (hash.get('type') === 'recovery') {
+        setIsValidLink(true);
+      }
+      setChecking(false);
+    };
+
+    void prepareRecovery();
+    return () => {
+      cancelled = true;
+      subscription.unsubscribe();
+    };
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -50,10 +70,10 @@ export default function ResetPassword() {
       return;
     }
 
-    if (password.length < 6) {
+    if (password.length < 8) {
       toast({
         title: 'Error',
-        description: 'Password must be at least 6 characters',
+        description: 'Password must be at least 8 characters',
         variant: 'destructive',
       });
       return;
@@ -141,7 +161,7 @@ export default function ResetPassword() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
-                      minLength={6}
+                      minLength={8}
                       className="h-12 rounded-xl bg-muted/50 border-border/60 focus:border-primary/50 focus:bg-background transition-all"
                     />
                   </div>
@@ -154,7 +174,7 @@ export default function ResetPassword() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       required
-                      minLength={6}
+                      minLength={8}
                       className="h-12 rounded-xl bg-muted/50 border-border/60 focus:border-primary/50 focus:bg-background transition-all"
                     />
                   </div>
