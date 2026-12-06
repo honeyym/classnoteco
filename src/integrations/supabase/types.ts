@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -26,6 +26,7 @@ export type Database = {
           parent_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           content: string
@@ -70,6 +71,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           course_id: string
@@ -101,6 +103,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           enrolled_at?: string
@@ -125,6 +128,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           content: string
@@ -168,6 +172,7 @@ export type Database = {
           link: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           content: string
@@ -207,6 +212,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -240,6 +246,7 @@ export type Database = {
           joined_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           group_id: string
           id?: string
@@ -272,6 +279,7 @@ export type Database = {
           max_members: number
           name: string
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           created_at?: string
